@@ -21,14 +21,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
         rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
         <div id="header-container">
             <div id="logo">
-                <img src="img/logo-original.webp" alt="Logo-de-Pizzeria-il-Napoletano">
+                <img src="../img/logo-original.webp" alt="Logo-de-Pizzeria-il-Napoletano">
             </div>
             <nav>
                 <ul>
@@ -42,6 +42,30 @@
         </div>
     </header>
 
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-tagline">🍕 Auténtica tradición napolitana</p>
+            <h1 class="hero-title">Pizza<br><span>il Napoletano</span></h1>
+            <p class="hero-description">
+                Masa madre, ingredientes frescos y el verdadero sabor de Italia.<br>
+                Cada pizza, una obra de arte. Cada bocado, un viaje a Nápoles.
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="hero-btn hero-btn--primary">Ver nuestro menú</a>
+                <a href="" class="hero-btn hero-btn--secondary">Pedir ahora 🛵</a>
+            </div>
+            <div class="hero-badges">
+                <div class="badge"><span>🔥</span> Horno a leña</div>
+                <div class="badge"><span>🌿</span> Ingredientes frescos</div>
+                <div class="badge"><span>⚡</span> Delivery express</div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>↓</span>
+        </div>
+    </section>
+
     <main>
         <h1 class="animate__animated animate__backInDown brand-header">Pizza il Napoletano</h1>
         <h2 class="animate__animated animate__backInLeft ">NUESTRAS PIZZAS</h2>
@@ -49,7 +73,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/muzzarella.webp" alt="muzzarella">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/muzzarella.webp" alt="muzzarella">
                         <figcaption>
                             <h3>Muzzarella</h3>
                             <p> $18.000 </p>
@@ -63,7 +87,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/4-quesos.webp" alt="4-quesos">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/4-quesos.webp" alt="4-quesos">
                         <figcaption>
                             <h3>4 quesos</h3>
                             <p> $23.000 </p>
@@ -77,7 +101,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/fugazzaaaa.webp" alt="fugazzeta">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/fugazzaaaa.webp" alt="fugazzeta">
                         <figcaption>
                             <h3>Fugazzeta</h3>
                             <p> $16.000 </p>
@@ -91,7 +115,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/jamon-crudo-y-rucula.webp" alt="jamon-crudo">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/jamon-crudo-y-rucula.webp" alt="jamon-crudo">
                         <figcaption>
                             <h3>Jamon crudo y rucula</h3>
                             <p> $27.000 </p>
@@ -105,7 +129,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/jamon-y-moshron.webp" alt="jamon-morron">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/jamon-y-moshron.webp" alt="jamon-morron">
                         <figcaption>
                             <h3>Jamon y morrones</h3>
                             <p> $25.000 </p>
@@ -119,7 +143,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/napolitana.webp" alt="napolitana">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/napolitana.webp" alt="napolitana">
                         <figcaption>
                             <h3>Napolitana</h3>
                             <p> $20.000 </p>
@@ -133,7 +157,7 @@
             <li>
                 <div class="box">
                     <figure>
-                        <img src="img/fotos-de-pizzas-para-la-pagina/albahaca.png" alt="albahaca">
+                        <img src="../img/fotos-de-pizzas-para-la-pagina/albahaca.png" alt="albahaca">
                         <figcaption>
                             <h3>Albahaca</h3>
                             <p> $19.500 </p>
@@ -177,6 +201,30 @@
 
     </footer>
 
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/5491162345678?text=Hola%2C%20me%20gustar%C3%ADa%20hacerte%20el%20siguiente%20pedido"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">¡Escribinos por WhatsApp!</span>
+    </a>
+
 </body>
 
 </html>
+
+
+
+<script>
+
+    async function loadProducts() { 
+        const response =await fetch("products.json") //response guarda un objeto ; fetch busca el producto y lo enlaza
+        const data=await response.json();             //data guarda el json leido
+console.log(data);
+
+}
+
+document.addEventListener('DOMContentLoaded',loadProducts); // 
+
+
+</script>
